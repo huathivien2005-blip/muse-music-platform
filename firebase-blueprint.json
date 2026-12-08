@@ -1,0 +1,625 @@
+{
+  "entities": {
+    "Song": {
+      "title": "Song",
+      "description": "Independent Vietnamese music track stored on MUSE.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "artistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "albumId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "albumName": { "type": "string", "maxLength": 140 },
+        "sourceUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "embedUrl": { "type": "string", "minLength": 1, "maxLength": 700 },
+        "sourceType": {
+          "type": "string",
+          "enum": ["youtube", "soundcloud", "mp3"]
+        },
+        "coverUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "genre": {
+          "type": "string",
+          "enum": [
+            "Indie Pop",
+            "Lo-fi / Acoustic",
+            "Underground / Rap",
+            "Rock / Alternative",
+            "Nhạc Sinh Viên",
+            "Sáng tác gốc"
+          ]
+        },
+        "mood": {
+          "type": "string",
+          "enum": [
+            "Chill đêm khuya",
+            "Thanh xuân rực rỡ",
+            "Sâu lắng suy tư",
+            "Năng lượng đường phố",
+            "Mộc mạc sinh viên"
+          ]
+        },
+        "bpm": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "lyrics": { "type": "string", "maxLength": 6000 },
+        "isOriginalGroupWork": { "type": "boolean" },
+        "plays": { "type": "number" },
+        "musePlays": { "type": "number" },
+        "likes": { "type": "number" },
+        "releaseDate": { "type": "string", "maxLength": 32 },
+        "isNewRelease": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "approvalStatus": { "type": "string", "enum": ["approved", "pending", "rejected"] },
+        "uploadedByUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploadedByRole": {
+          "type": "string",
+          "enum": ["seed", "admin", "artist", "listener"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "artistId",
+        "artistName",
+        "sourceUrl",
+        "embedUrl",
+        "sourceType",
+        "coverUrl",
+        "genre",
+        "mood",
+        "durationSec",
+        "description",
+        "plays",
+        "likes",
+        "releaseDate",
+        "uploadedByUserId",
+        "uploadedByRole",
+        "createdAt"
+      ]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Music album or EP grouping songs by artist on MUSE.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "artistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "coverUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "releaseYear": { "type": "number" },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "songIds": { "type": "array" },
+        "ownerUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "artistId",
+        "artistName",
+        "coverUrl",
+        "releaseYear",
+        "genre",
+        "description",
+        "songIds",
+        "ownerUserId",
+        "createdAt"
+      ]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Curated or personal playlist on MUSE (public or private).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "moodOrGenre": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "coverUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "songIds": { "type": "array" },
+        "curatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "curatorUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "isPersonal": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "moodOrGenre",
+        "description",
+        "coverUrl",
+        "songIds",
+        "curatorName",
+        "curatorUserId",
+        "createdAt"
+      ]
+    },
+    "PlaylistSong": {
+      "title": "PlaylistSong",
+      "description": "Ordered join record linking songs to a playlist with owner isolation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playlistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "songId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "position": { "type": "number" },
+        "ownerUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "playlistId", "songId", "position", "ownerUserId", "visibility", "addedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User favorite song record persisted per account.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "songId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "songId", "createdAt"]
+    },
+    "Podcast": {
+      "title": "Podcast",
+      "description": "Vietnamese podcast and audiobook episodes on MUSE.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Podcast", "Sách nói"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "coverUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "sourceUrl": { "type": "string", "maxLength": 600 },
+        "embedUrl": { "type": "string", "maxLength": 700 },
+        "sourceType": { "type": "string", "enum": ["youtube", "soundcloud", "mp3", "none"] },
+        "durationSec": { "type": "number" },
+        "plays": { "type": "number" },
+        "musePlays": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "approvalStatus": { "type": "string", "enum": ["approved", "pending", "rejected"] },
+        "uploadedByUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "hostName",
+        "category",
+        "topic",
+        "description",
+        "coverUrl",
+        "sourceType",
+        "durationSec",
+        "plays",
+        "visibility",
+        "approvalStatus",
+        "uploadedByUserId",
+        "createdAt"
+      ]
+    },
+    "ListenHistory": {
+      "title": "ListenHistory",
+      "description": "User-private listening history log.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": { "type": "string", "enum": ["song", "podcast"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "coverUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "itemId", "itemType", "title", "artistName", "coverUrl", "playedAt"]
+    },
+    "Artist": {
+      "title": "Artist",
+      "description": "Vietnamese indie/underground artist profile on MUSE.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "roleLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "bio": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "avatarUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "followers": { "type": "number" },
+        "verifiedIndie": { "type": "boolean" },
+        "ownerUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "roleLabel",
+        "city",
+        "bio",
+        "avatarUrl",
+        "followers",
+        "verifiedIndie",
+        "ownerUserId",
+        "createdAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User star rating and comment for a song or the MUSE platform.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetType": { "type": "string", "enum": ["song", "platform"] },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": {
+          "type": "string",
+          "enum": ["listener", "artist", "admin"]
+        },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "targetType",
+        "targetId",
+        "userId",
+        "authorName",
+        "authorRole",
+        "rating",
+        "comment",
+        "createdAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile including email PII and favorites.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["listener", "artist", "admin"] },
+        "artistBio": { "type": "string", "maxLength": 400 },
+        "favoriteSongIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "displayName",
+        "role",
+        "favoriteSongIds",
+        "createdAt"
+      ]
+    },
+    "PublicUser": {
+      "title": "PublicUser",
+      "description": "Non-PII registration metadata for admin analytics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["listener", "artist", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "displayName", "role", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin membership record for bootstrapped and delegated admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "MediaFile": {
+      "title": "MediaFile",
+      "description": "Metadata and inline payload (for covers) or chunk manifest (for MP3 audio) stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mediaType": { "type": "string", "enum": ["cover", "audio"] },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "totalChunks": { "type": "number" },
+        "dataUrl": { "type": "string", "maxLength": 700000 },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "mediaType", "mimeType", "totalChunks", "ownerId", "createdAt"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Base64 chunk for MP3 audio persisted in Firestore.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 750000 },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["index", "data", "ownerId"]
+    },
+    "AnalyticsDay": {
+      "title": "AnalyticsDay",
+      "description": "Daily visit and play counters for platform statistics.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "visits": { "type": "number" },
+        "plays": { "type": "number" }
+      },
+      "required": ["dateKey", "visits", "plays"]
+    },
+    "SeedState": {
+      "title": "SeedState",
+      "description": "One-time catalog seed marker.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "version": { "type": "number" },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "version", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Catalog of Vietnamese indie, underground, and student songs with approval and visibility flags."
+    },
+    "/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/Album" },
+      "description": "Public music albums and EPs on MUSE."
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Curated public playlists and user-owned private/public playlists."
+    },
+    "/playlistSongs/{entryId}": {
+      "schema": { "$ref": "#/entities/PlaylistSong" },
+      "description": "Ordered playlist track entries synced with playlist ownership."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "User favorite track records."
+    },
+    "/podcasts/{podcastId}": {
+      "schema": { "$ref": "#/entities/Podcast" },
+      "description": "Podcasts and audiobooks on MUSE."
+    },
+    "/listenHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/ListenHistory" },
+      "description": "Private user listening history."
+    },
+    "/artists/{artistId}": {
+      "schema": { "$ref": "#/entities/Artist" },
+      "description": "Public artist profiles."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public user ratings and comments for songs and the platform."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with email PII and saved favorites."
+    },
+    "/publicUsers/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUser" },
+      "description": "Non-PII user display metadata for admin analytics."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role records."
+    },
+    "/mediaFiles/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaFile" },
+      "description": "Uploaded cover art and MP3 manifest records."
+    },
+    "/mediaFiles/{mediaId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaChunk" },
+      "description": "Chunked base64 data for uploaded MP3 files."
+    },
+    "/analyticsDaily/{dateKey}": {
+      "schema": { "$ref": "#/entities/AnalyticsDay" },
+      "description": "Daily visit and play counts."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedState" },
+      "description": "Seed state metadata."
+    }
+  }
+}
